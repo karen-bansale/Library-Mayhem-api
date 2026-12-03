@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:3001/api/v1/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"school_id\": \"UNKNOWN-9999\",\r
+
+    \  \"password\": \"WrongPassword999!\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status is 401\", () => pm.response.to.have.status(401));\r
+
+      pm.test(\"Identical error body to wrong password\", () => {\r
+
+      \    pm.expect(JSON.stringify(pm.response.json())).to.eql(pm.collectionVariables.get(\"failedLoginBody\"));\r
+
+      });"
+    language: text/javascript
+order: 7000

@@ -1,11 +1,12 @@
 {
   "name": "Library-Mayhem-api",
   "version": "1.0.0",
-  "description": "library management game where players return books, help students by answering quiz questions, and keep the library under control before time runs outis duration cannot be changed by the host.",
+  "description": "library management game where players return books, help students by answering quiz questions, and keep the library under control before time runs out.",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "test": "jest",
     "db:create": "sequelize-cli db:create",
     "db:migrate": "sequelize-cli db:migrate",
     "db:migrate:status": "sequelize-cli db:migrate:status",
@@ -22,10 +23,12 @@
   "author": "Karen Bansale",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.7",
     "express": "^5.3.0",
+    "express-validator": "^7.3.2",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",

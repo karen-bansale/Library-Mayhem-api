@@ -16,6 +16,13 @@ module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: Number(process.env.PORT) || 3001,
   hubApiKey: process.env.HUB_API_KEY,
+  
+  jwt: {
+    secret: process.env.JWT_SECRET,
+    expiresIn: process.env.JWT_EXPIRES_IN || '1h',
+  },
+  jwtSecret: process.env.JWT_SECRET, 
+  bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
   db: {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),

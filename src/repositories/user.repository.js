@@ -4,6 +4,11 @@ function findBySchoolId(schoolId) {
   return User.findOne({ where: { school_id: schoolId } });
 }
 
+// Idagdag ang function na ito para hanapin ang email
+function findByEmail(email) {
+  return User.findOne({ where: { email } });
+}
+
 // The ONLY query that reads the password hash: login needs it to compare.
 function findForLogin(schoolId) {
   return User.scope('withPassword').findOne({ where: { school_id: schoolId } });
@@ -25,4 +30,13 @@ function update(user, changes) {
   return user.update(changes);
 }
 
-module.exports = { findBySchoolId, findForLogin, findById, findAll, create, update };
+// Huwag kalimutang isama ang findByEmail sa exports
+module.exports = { 
+  findBySchoolId, 
+  findByEmail, 
+  findForLogin, 
+  findById, 
+  findAll, 
+  create, 
+  update 
+};

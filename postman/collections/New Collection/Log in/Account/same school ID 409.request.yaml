@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:3001/api/v1/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"school_id\": \"2099-0023\",\r
+
+    \  \"full_name\": \"Cryz bra\",\r
+
+    \  \"email\": \"bra2@school.edu\",\r
+
+    \  \"password\": \"AdminPassword246\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 409", () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 3000

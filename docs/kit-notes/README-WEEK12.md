@@ -18,7 +18,7 @@ Shared files for Week 12. Your migration, seeder, auth service, validators, cont
 | `scripts/ci-check.js` | The same check, for `npm run check` on your computer |
 | `src/security/password.js` | bcrypt hash and compare, with a dummy hash for unknown accounts |
 | `src/security/token.js` | Sign and verify JWTs (HS256, `JWT_SECRET`, `JWT_EXPIRES_IN`) |
-| `src/middlewares/current-user.js` | Reads `Authorization: Bearer <token>` into `req.user` (replaces X-Demo-User) |
+| `src/middlewares/current-user.js` | Reads `Authorization: Bearer <token>` into `req.user` (replaces Bearer Token) |
 | `src/errors/app-error.js` | `unauthorized(message, code)` now takes a code (`AUTH_REQUIRED` or `INVALID_TOKEN`) |
 | `src/repositories/user.repository.js` | `findForLogin` (the only query that reads the hash), `findById`, `create`, `update` |
 | `src/models/user.js` | The users table with `password_hash` and the `withPassword` scope |
