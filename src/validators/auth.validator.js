@@ -1,68 +1,75 @@
-// src/validators/auth.validator.js
-const { body, validationResult } = require('express-validator');
+'use strict';
 
-function validate(req, res, next) {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({
-      error: {
-        code: 'VALIDATION_ERROR',
-        message: 'Invalid input',
-        errors: errors.array().map((e) => ({
-          field: e.path,
-          message: e.msg,
-        })),
-      },
-    });
-  }
-  return next();
-}
+const { body } = require('express-validator');
 
 const registerRules = [
   body('school_id')
+    .exists({ checkFalsy: true })
+    .withMessage('school_id is required')
+    .isString()
+    .withMessage('school_id must be a string')
+    .trim(),
+
+  body('username')
+    .optional({ checkFalsy: true })
+    .isString()
+    .withMessage('username must be a string')
     .trim()
-    .notEmpty().withMessage('school_id is required'),
+    .notEmpty()
+    .withMessage('username cannot be empty'),
 
-  // Tanggapin alinman sa full_name o name kung sakaling iyon ang ipinadala ng test
   body('full_name')
-    .optional()
-    .trim(),
-
-  body('name')
-    .optional()
-    .trim(),
+    .exists({ checkFalsy: true })
+    .withMessage('full_name is required')
+    .isString()
+    .withMessage('full_name must be a string')
+    .trim()
+    .notEmpty()
+    .withMessage('full_name cannot be empty'),
 
   body('email')
-    .trim()
-    .notEmpty().withMessage('email is required')
-    .isEmail().withMessage('email must be valid'),
+    .exists({ checkFalsy: true })
+    .withMessage('email is required')
+    .isEmail()
+    .withMessage('email must be valid')
+    .normalizeEmail(),
 
   body('password')
-    .notEmpty().withMessage('password is required')
-    .isLength({ min: 6 }).withMessage('password must be at least 6 characters'),
-
-  body('role')
-    .optional()
+    .exists({ checkFalsy: true })
+    .withMessage('password is required')
+    .isString()
+    .withMessage('password must be a string')
+    .isLength({ min: 8, max: 72 })
+    .withMessage('password must be at least 8 characters')
 ];
 
 const loginRules = [
   body('school_id')
-    .optional()
-    .trim(),
-
-  body('email')
-    .optional()
-    .trim(),
+    .exists({ checkFalsy: true })
+    .withMessage('school_id is required')
+    .isString()
+    .withMessage('school_id must be a string')
+    .trim()
+    .notEmpty()
+    .withMessage('school_id cannot be empty'),
 
   body('password')
-    .notEmpty().withMessage('password is required'),
-
-  body().custom((value) => {
-    if (!value.school_id && !value.email) {
-      throw new Error('school_id or email is required');
-    }
-    return true;
-  }),
+    .exists({ checkFalsy: true })
+    .withMessage('password is required')
+    .isString()
+    .withMessage('password must be a string')
 ];
 
-module.exports = { registerRules, loginRules, validate };
+const roleRules = [
+  body('role')
+    .exists({ checkFalsy: true })
+    .withMessage('role is required')
+    .isIn(['PLAYER', 'HOST', 'ADMIN'])
+    .withMessage('role must be PLAYER, HOST, or ADMIN')
+];
+
+module.exports = {
+  registerRules,
+  loginRules,
+  roleRules
+};
