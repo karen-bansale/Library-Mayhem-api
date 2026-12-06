@@ -1,23 +1,59 @@
-// Database settings for BOTH the running API and sequelize-cli.
-// Values come from .env - nothing secret is written in this file.
-const env = require('./env');
+require('dotenv').config();
 
-const settings = {
-  username: env.db.user,
-  password: env.db.password,
-  database: env.db.name,
-  host: env.db.host,
-  port: env.db.port,
+function fromDatabaseUrl(databaseUrl, overrides = {}) {
+  if (!databaseUrl) return null;
+
+  const url = new URL(databaseUrl);
+
+  return {
+    database: decodeURIComponent(url.pathname.slice(1)),
+    username: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    host: url.hostname,
+    port: Number(url.port || 5432),
+    ...overrides
+  };
+}
+
+const common = {
+  username: process.env.DB_USERNAME || process.env.DB_USER || 'postgres',
+  password: process.env.DB_PASSWORD,
+  host: process.env.DB_HOST || '127.0.0.1',
+  port: Number(process.env.DB_PORT || 5432),
   dialect: 'postgres',
   logging: false,
-  // Track seeders in a table, the same way migrations are tracked,
-  // so running "db:seed:all" twice does not insert the data twice.
-  seederStorage: 'sequelize',
-  pool: { max: 10, min: 0, idle: 10000 },
+  dialectOptions: {
+    connectTimeout: 3000
+  },
+  pool: {
+    acquire: 3000,
+    idle: 10000,
+    max: 5
+  }
 };
 
+const productionUrlConfig = fromDatabaseUrl(process.env.DATABASE_URL, {
+  dialect: 'postgres',
+  logging: false,
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false
+    }
+  }
+});
+
 module.exports = {
-  development: settings,
-  test: settings,
-  production: settings,
+  development: {
+    ...common,
+    database: process.env.DB_NAME || 'Library_Mayhem'
+  },
+  test: {
+    ...common,
+    database: process.env.DB_TEST_NAME || 'Library_Mayhem'
+  },
+  production: productionUrlConfig || {
+    ...common,
+    database: process.env.DB_NAME || 'Library_Mayhem'
+  }
 };
