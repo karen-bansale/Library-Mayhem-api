@@ -1,10 +1,10 @@
 'use strict';
-require('dotenv').config();
-const { hash } = require('../../src/security/password');
+
+const bcrypt = require('bcryptjs');
 
 module.exports = {
-  up: async (queryInterface) => {
-    const hashedPassword = await hash('LibraryPass123!');
+  async up(queryInterface) {
+    const hashedPassword = await bcrypt.hash('LibraryPass123!', 10);
 
     await queryInterface.bulkUpdate(
       'users',
@@ -13,11 +13,7 @@ module.exports = {
     );
   },
 
-  down: async (queryInterface) => {
-    await queryInterface.bulkUpdate(
-      'users',
-      { password_hash: null },
-      {}
-    );
+  async down() {
+    // Huwag baguhin ang passwords; seeder undo lamang ang dapat alisin.
   }
 };
