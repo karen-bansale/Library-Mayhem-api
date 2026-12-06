@@ -22,6 +22,7 @@ const common = {
   port: Number(process.env.DB_PORT || 5432),
   dialect: 'postgres',
   logging: false,
+  seederStorage: 'sequelize',
   dialectOptions: {
     connectTimeout: 3000
   },
@@ -35,6 +36,7 @@ const common = {
 const productionUrlConfig = fromDatabaseUrl(process.env.DATABASE_URL, {
   dialect: 'postgres',
   logging: false,
+  seederStorage: 'sequelize',
   dialectOptions: {
     ssl: {
       require: true,
