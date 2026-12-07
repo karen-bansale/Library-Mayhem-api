@@ -9,7 +9,16 @@ module.exports = {
     await queryInterface.bulkUpdate(
       'users',
       { password_hash: hashedPassword },
-      { password_hash: null }
+      {
+        school_id: [
+          '2099-0001',
+          '2099-0002',
+          '2099-0003',
+          '2099-0004',
+          '2099-0005',
+          '2099-0076'
+        ]
+      }
     );
   },
 

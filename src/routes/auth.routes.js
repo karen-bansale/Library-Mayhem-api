@@ -1,15 +1,30 @@
+'use strict';
+
 const express = require('express');
 const router = express.Router();
-const AuthController = require('../controllers/auth.controller');
-const { registerRules, loginRules } = require('../validators/auth.validator');
+
+const authController = require('../controllers/auth.controller');
+const authenticate = require('../middlewares/auth.middleware');
 const validate = require('../middlewares/validate');
-const currentUser = require('../middlewares/current-user');
-const requireUser = require('../middlewares/require-user');
+const {
+  registerRules,
+  loginRules
+} = require('../validators/auth.validator');
 
-router.post('/register', registerRules, validate, AuthController.register);
-router.post('/login', loginRules, validate, AuthController.login);
+router.post(
+  '/register',
+  registerRules,
+  validate,
+  authController.register
+);
 
-// Gamitin ang AuthController.me o i-check ang req.account / req.user
-router.get('/me', currentUser, requireUser, AuthController.me);
+router.post(
+  '/login',
+  loginRules,
+  validate,
+  authController.login
+);
+
+router.get('/me', authenticate, authController.me);
 
 module.exports = router;

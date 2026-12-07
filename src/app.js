@@ -1,21 +1,59 @@
-// Builds the Express app. Does NOT start listening - server.js does that.
+'use strict';
+
 const express = require('express');
-const routes = require('./routes'); // General routes (tulad ng /users)
-const notFound = require('./middlewares/not-found');
+const cors = require('cors');
+
+const authRoutes = require('./routes/auth.routes');
+const userRoutes = require('./routes/user.routes');
+const gameInfoRoutes = require('./routes/game-info.routes');
+const resultsRoutes = require('./routes/results.routes');
+const healthRoutes = require('./routes/health.routes');
 const errorHandler = require('./middlewares/error-handler');
-const authRoutes = require('./routes/auth.routes'); // Auth routes
 
 const app = express();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// 1. I-mount ang Auth routes sa ilalim ng /api/v1/auth (para maging /api/v1/auth/login, /api/v1/auth/me, etc.)
+const allowedOrigins = String(process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(null, false);
+  }
+}));
+
 app.use('/api/v1/auth', authRoutes);
+app.use('/auth', authRoutes);
 
-// 2. I-mount ang general routes sa ilalim ng /api/v1 (para gumana ang /api/v1/users)
-app.use('/api/v1', routes);
+app.use('/api/v1/users', userRoutes);
+app.use('/users', userRoutes);
 
-app.use(notFound);
+app.use('/api/v1/game-info', gameInfoRoutes);
+app.use('/game-info', gameInfoRoutes);
+
+app.use('/api/v1/results', resultsRoutes);
+app.use('/results', resultsRoutes);
+
+app.use('/api/v1/health', healthRoutes);
+app.use('/health', healthRoutes);
+
+app.use((req, res) => {
+  return res.status(404).json({
+    error: {
+      code: 'NOT_FOUND',
+      message: `Route ${req.method} ${req.originalUrl} not found`
+    }
+  });
+});
+
 app.use(errorHandler);
 
 module.exports = app;

@@ -1,8 +1,26 @@
-const { Router } = require('express');
-const healthController = require('../controllers/health.controller');
+'use strict';
 
-const router = Router();
+const express = require('express');
+const { sequelize } = require('../models');
 
-router.get('/', healthController.getHealth);
+const router = express.Router();
+
+router.get('/', async (req, res) => {
+  try {
+    await sequelize.authenticate();
+
+    return res.status(200).json({
+      status: 'ok',
+      database: 'up'
+    });
+  } catch (error) {
+    console.error('HEALTH DATABASE ERROR:', error);
+
+    return res.status(503).json({
+      status: 'degraded',
+      database: 'down'
+    });
+  }
+});
 
 module.exports = router;

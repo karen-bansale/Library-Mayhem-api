@@ -24,12 +24,13 @@ const common = {
   logging: false,
   seederStorage: 'sequelize',
   dialectOptions: {
-    connectTimeout: 3000
+    connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT_MS || 10000)
   },
   pool: {
-    acquire: 3000,
-    idle: 10000,
-    max: 5
+    acquire: Number(process.env.DB_POOL_ACQUIRE_MS || 10000),
+    idle: Number(process.env.DB_POOL_IDLE_MS || 30000),
+    max: Number(process.env.DB_POOL_MAX || 10),
+    min: Number(process.env.DB_POOL_MIN || 0)
   }
 };
 
@@ -41,7 +42,14 @@ const productionUrlConfig = fromDatabaseUrl(process.env.DATABASE_URL, {
     ssl: {
       require: true,
       rejectUnauthorized: false
-    }
+    },
+    connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT_MS || 10000)
+  },
+  pool: {
+    acquire: Number(process.env.DB_POOL_ACQUIRE_MS || 10000),
+    idle: Number(process.env.DB_POOL_IDLE_MS || 30000),
+    max: Number(process.env.DB_POOL_MAX || 10),
+    min: Number(process.env.DB_POOL_MIN || 0)
   }
 });
 

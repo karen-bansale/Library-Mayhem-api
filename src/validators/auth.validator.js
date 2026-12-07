@@ -23,24 +23,22 @@ const registerRules = [
     .withMessage('full_name is required')
     .isString()
     .withMessage('full_name must be a string')
-    .trim()
-    .notEmpty()
-    .withMessage('full_name cannot be empty'),
+    .trim(),
 
   body('email')
     .exists({ checkFalsy: true })
     .withMessage('email is required')
     .isEmail()
-    .withMessage('email must be valid')
-    .normalizeEmail(),
+    .withMessage('email must be a valid email address')
+    .trim(),
 
   body('password')
     .exists({ checkFalsy: true })
     .withMessage('password is required')
-    .isString()
-    .withMessage('password must be a string')
     .isLength({ min: 8, max: 72 })
-    .withMessage('password must be at least 8 characters')
+    .withMessage('password must be between 8 and 72 characters')
+    .matches(/^(?=.*[A-Za-z])(?=.*\d)/)
+    .withMessage('password must contain at least one letter and one number')
 ];
 
 const loginRules = [

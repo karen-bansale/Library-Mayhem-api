@@ -1,8 +1,17 @@
-// ONE Sequelize instance (one connection pool) for the whole API.
-// Every other file imports it from here - nobody opens a second one.
-const { Sequelize, DataTypes } = require('sequelize');
-const env = require('../config/env');
-const dbConfig = require('../config/database')[env.nodeEnv];
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const Sequelize = require('sequelize');
+
+const env = process.env.NODE_ENV || 'development';
+const databaseConfig = require('../config/database');
+const configs = databaseConfig.configs || databaseConfig;
+const dbConfig = configs[env];
+
+if (!dbConfig) {
+  throw new Error(`Missing database config for NODE_ENV=${env}`);
+}
 
 const sequelize = new Sequelize(
   dbConfig.database,
@@ -11,10 +20,21 @@ const sequelize = new Sequelize(
   dbConfig
 );
 
-// I-load ang User model rito
-const User = require('./user')(sequelize, DataTypes);
+const db = {};
+db.Sequelize = Sequelize;
+db.sequelize = sequelize;
 
-// Kung may mga associations ka pa sa hinaharap, ilagay rito:
-// User.hasMany(...);
+fs.readdirSync(__dirname)
+  .filter((file) => file !== 'index.js' && file.endsWith('.js'))
+  .forEach((file) => {
+    const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);
+    db[model.name] = model;
+  });
 
-module.exports = { sequelize, Sequelize, DataTypes, User };
+Object.values(db).forEach((model) => {
+  if (model.associate) {
+    model.associate(db);
+  }
+});
+
+module.exports = db;

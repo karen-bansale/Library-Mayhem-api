@@ -1,13 +1,19 @@
+const bcrypt = require('bcryptjs');
+const { Op } = require('sequelize');
 const { User } = require('../models');
-const bcrypt = require('bcrypt');
-const tokenUtil = require('../security/token');
+const userRepository = require('../repositories/user.repository');
 
 async function register(data) {
+  const schoolId = String(data.school_id || '').trim();
+  const username = String(data.username || schoolId).trim();
+  const fullName = String(data.full_name || '').trim();
+  const email = String(data.email || '').trim().toLowerCase();
+
   const existingUser = await User.findOne({
     where: {
-      [require('sequelize').Op.or]: [
-        { school_id: data.school_id },
-        { email: data.email }
+      [Op.or]: [
+        { school_id: schoolId },
+        { email }
       ]
     }
   });
@@ -19,58 +25,29 @@ async function register(data) {
     throw error;
   }
 
-  const saltRounds = 10;
-  const password_hash = await bcrypt.hash(data.password, saltRounds);
+  const hashedPassword = await bcrypt.hash(String(data.password || ''), 10);
 
-  const user = await User.create({
-    school_id: data.school_id,
-    username: data.school_id,
-    full_name: data.full_name,
-    email: data.email,
-    password_hash,
-    role: 'PLAYER',
+  return userRepository.create({
+    school_id: schoolId,
+    username,
+    full_name: fullName,
+    email,
+    password_hash: hashedPassword,
+    role: 'PLAYER'
   });
-
-  return user;
 }
 
-async function login(credentials) {
-  const schoolId = credentials.school_id || credentials.username;
-  const password = credentials.password;
+async function login(data) {
+  const user = await userRepository.findForLogin(String(data.school_id || '').trim());
 
-  if (!schoolId || !password) {
-    const error = new Error('School ID and password are required');
-    error.statusCode = 400;
-    error.code = 'MISSING_CREDENTIALS';
-    throw error;
-  }
-
-  const user = await User.scope('withPassword').findOne({ where: { school_id: schoolId } });
-  if (!user || !user.password_hash) {
+  if (!user || !(await bcrypt.compare(String(data.password || ''), user.password_hash))) {
     const error = new Error('Invalid credentials');
     error.statusCode = 401;
     error.code = 'INVALID_CREDENTIALS';
     throw error;
   }
 
-  const isMatch = await bcrypt.compare(password, user.password_hash);
-  if (!isMatch) {
-    const error = new Error('Invalid credentials');
-    error.statusCode = 401;
-    error.code = 'INVALID_CREDENTIALS';
-    throw error;
-  }
-
-  // 👇 Gamitin ang tokenUtil.issue para tugma sa token.verify at token.js mo
-  const token = tokenUtil.issue(user);
-  const expiresIn = process.env.JWT_EXPIRES_IN || '1h';
-
-  return {
-    token,
-    token_type: 'Bearer',
-    expires_in: expiresIn,
-    user
-  };
+  return user;
 }
 
 module.exports = { register, login };

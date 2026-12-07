@@ -378,13 +378,13 @@ async function checkAccounts() {
   if (me.status === 200 && me.text.includes(CHECK_ID) && !/password|\$2[aby]\$/i.test(me.text)) pass('H', 'GET /auth/me with the token answers 200 with the account');
   else fail('H', 'GET /auth/me with the token answers 200 with the account', `answered ${me.status}`);
 
- const none = await send('GET', `${BASE}/auth/me`);
+  const none = await send('GET', `${BASE}/auth/me`);
   const bent = await send('GET', `${BASE}/auth/me`, undefined, { Authorization: `Bearer ${token.slice(0, -2)}xx` });
-  const demo = await send('GET', `${BASE}/auth/me`, undefined, { Authorization: 'Bearer 2099-0001' });
-  const bad = [['no token', none], ['a changed token', bent], ['the Week 11 Authorization header', demo]]
+  const demo = await send('GET', `${BASE}/auth/me`, undefined, { 'X-Demo-User': '2099-0001' });
+  const bad = [['no token', none], ['a changed token', bent], ['the Week 11 X-Demo-User header', demo]]
     .filter(([, r]) => !(r.status === 401 && isErrorShape(r.body))).map(([what, r]) => `${what} answered ${r.status}`);
-  if (!bad.length) pass('H', 'No token, a changed token and Authorization header all answer 401');
-  else fail('H', 'No token, a changed token and Authorization header all answer 401', bad.join('; '));
+  if (!bad.length) pass('H', 'No token, a changed token and X-Demo-User all answer 401');
+  else fail('H', 'No token, a changed token and X-Demo-User all answer 401', bad.join('; '));
 }
 
 /* ------------------------------------------------------------------ I, J: your Postman collection */

@@ -1,7 +1,8 @@
 $kind: collection
 variables:
+  host: ""
   hostToken: ""
+  adminToken: ""
   playerToken: ""
-  targetUserId: ""
-  failedLoginBody: ""
-  adminUserId: ""
+  playerId: ""
+  adminId: ""

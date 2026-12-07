@@ -22,11 +22,6 @@ Never change `.github/workflows/check.yml` or `scripts/ci-check.js`.
 The check now tests lines A to O. Lines for milestones you have not reached are red:
 they are your to-do list.
 
-## Demo accounts
-
-All seeded demo user accounts share the following default password for testing:
-- **Password:** `LibraryPass123!`
-
 ## Which file is for which milestone
 
 | Milestone | Files |
