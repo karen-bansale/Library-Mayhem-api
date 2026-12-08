@@ -1,4 +1,4 @@
-const { QuestionSet } = require('../../models/models');
+const { QuestionSet } = require('../models');
 
 function findAll() {
   return QuestionSet.findAll({ order: [['set_id', 'ASC']] });
@@ -9,7 +9,7 @@ function findAllByHost(hostId) {
 }
 
 function findById(id) {
-  return QuestionSet.findByPk(id); // nagbabalik ng row o null
+  return QuestionSet.findByPk(id);
 }
 
 function create(data) {

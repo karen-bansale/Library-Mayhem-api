@@ -1,5 +1,5 @@
 const { matchedData } = require('express-validator');
-const sessionService = require('../services/services/session.service');
+const sessionService = require('../services/session.service');
 
 function toJson(session) {
   return {

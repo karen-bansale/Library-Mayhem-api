@@ -37,4 +37,29 @@ Object.values(db).forEach((model) => {
   }
 });
 
+if (db.User && db.QuestionSet) {
+  db.User.hasMany(db.QuestionSet, { foreignKey: 'host_id', as: 'questionSets' });
+  db.QuestionSet.belongsTo(db.User, { foreignKey: 'host_id', as: 'host' });
+}
+
+if (db.Session && db.User) {
+  db.User.hasMany(db.Session, { foreignKey: 'host_id', as: 'sessions' });
+  db.Session.belongsTo(db.User, { foreignKey: 'host_id', as: 'host' });
+}
+
+if (db.Session && db.QuestionSet) {
+  db.QuestionSet.hasMany(db.Session, { foreignKey: 'set_id', as: 'sessions' });
+  db.Session.belongsTo(db.QuestionSet, { foreignKey: 'set_id', as: 'questionSet' });
+}
+
+if (db.Session && db.Player) {
+  db.Session.hasMany(db.Player, { foreignKey: 'session_id', as: 'players' });
+  db.Player.belongsTo(db.Session, { foreignKey: 'session_id', as: 'session' });
+}
+
+if (db.Player && db.User) {
+  db.User.hasMany(db.Player, { foreignKey: 'user_id', as: 'players' });
+  db.Player.belongsTo(db.User, { foreignKey: 'user_id', as: 'user' });
+}
+
 module.exports = db;

@@ -9,6 +9,9 @@ const gameInfoRoutes = require('./routes/game-info.routes');
 const resultsRoutes = require('./routes/results.routes');
 const healthRoutes = require('./routes/health.routes');
 const errorHandler = require('./middlewares/error-handler');
+const questionSetRoutes = require('./routes/question-set.routes');
+const sessionRoutes = require('./routes/session.routes');
+const currentUser = require('./middlewares/current-user');
 
 const app = express();
 
@@ -44,6 +47,18 @@ app.use('/results', resultsRoutes);
 
 app.use('/api/v1/health', healthRoutes);
 app.use('/health', healthRoutes);
+
+app.use('/api/v1/question-set', questionSetRoutes);
+app.use('/question-set', questionSetRoutes);
+
+app.use('/api/v1/session', sessionRoutes);
+app.use('/session', sessionRoutes);
+
+app.use('/api/v1/question-sets', currentUser, questionSetRoutes);
+app.use('/question-sets', currentUser, questionSetRoutes);
+
+app.use('/api/v1/sessions', currentUser, sessionRoutes);
+app.use('/sessions', currentUser, sessionRoutes);
 
 app.use((req, res) => {
   return res.status(404).json({
