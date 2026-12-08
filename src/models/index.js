@@ -1,8 +1,17 @@
-// ONE Sequelize instance (one connection pool) for the whole API.
-// Every other file imports it from here - nobody opens a second one.
-const { Sequelize, DataTypes } = require('sequelize');
-const env = require('../config/env');
-const dbConfig = require('../config/database')[env.nodeEnv];
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const Sequelize = require('sequelize');
+
+const env = process.env.NODE_ENV || 'development';
+const databaseConfig = require('../config/database');
+const configs = databaseConfig.configs || databaseConfig;
+const dbConfig = configs[env];
+
+if (!dbConfig) {
+  throw new Error(`Missing database config for NODE_ENV=${env}`);
+}
 
 const sequelize = new Sequelize(
   dbConfig.database,
@@ -11,11 +20,46 @@ const sequelize = new Sequelize(
   dbConfig
 );
 
-// Week 11: load your models here, one line each, then add their associations.
-// Example:
-//   const User = require('./user')(sequelize, DataTypes);
-//   const Player = require('./player')(sequelize, DataTypes);
-//   User.hasMany(Player, { foreignKey: 'user_id' });
-//   Player.belongsTo(User, { foreignKey: 'user_id' });
+const db = {};
+db.Sequelize = Sequelize;
+db.sequelize = sequelize;
 
-module.exports = { sequelize, Sequelize, DataTypes };
+fs.readdirSync(__dirname)
+  .filter((file) => file !== 'index.js' && file.endsWith('.js'))
+  .forEach((file) => {
+    const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);
+    db[model.name] = model;
+  });
+
+Object.values(db).forEach((model) => {
+  if (model.associate) {
+    model.associate(db);
+  }
+});
+
+if (db.User && db.QuestionSet) {
+  db.User.hasMany(db.QuestionSet, { foreignKey: 'host_id', as: 'questionSets' });
+  db.QuestionSet.belongsTo(db.User, { foreignKey: 'host_id', as: 'host' });
+}
+
+if (db.Session && db.User) {
+  db.User.hasMany(db.Session, { foreignKey: 'host_id', as: 'sessions' });
+  db.Session.belongsTo(db.User, { foreignKey: 'host_id', as: 'host' });
+}
+
+if (db.Session && db.QuestionSet) {
+  db.QuestionSet.hasMany(db.Session, { foreignKey: 'set_id', as: 'sessions' });
+  db.Session.belongsTo(db.QuestionSet, { foreignKey: 'set_id', as: 'questionSet' });
+}
+
+if (db.Session && db.Player) {
+  db.Session.hasMany(db.Player, { foreignKey: 'session_id', as: 'players' });
+  db.Player.belongsTo(db.Session, { foreignKey: 'session_id', as: 'session' });
+}
+
+if (db.Player && db.User) {
+  db.User.hasMany(db.Player, { foreignKey: 'user_id', as: 'players' });
+  db.Player.belongsTo(db.User, { foreignKey: 'user_id', as: 'user' });
+}
+
+module.exports = db;

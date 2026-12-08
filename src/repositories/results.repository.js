@@ -1,34 +1,64 @@
-const { sequelize } = require('../models'); 
+'use strict';
 
-async function findFinishedGamePlayers(since) {
-  const query = `
-    SELECT 
-      gs.session_code,
-      gs.started_at,
-      gs.ended_at,
-      u.school_id,
-      p.nickname,
-      p.score,
-      CASE 
-        WHEN p.finished_at IS NOT NULL THEN true 
-        ELSE false 
-      END AS completed
-    FROM game_sessions gs
-    JOIN players p ON gs.session_id = p.session_id
-    JOIN users u ON p.user_id = u.user_id
-    WHERE gs.ended_at IS NOT NULL
-      ${since ? 'AND gs.ended_at > :since' : ''}
-    ORDER BY gs.ended_at DESC;
-  `;
+const { sequelize } = require('../models');
 
-  const results = await sequelize.query(query, {
-    replacements: { since },
-    type: sequelize.QueryTypes.SELECT
-  });
+async function findFinishedGames(since = null) {
+  const replacements = {};
+  let sinceFilter = '';
 
-  return results;
+  if (since) {
+    sinceFilter = 'AND gs.ended_at >= :since';
+    replacements.since = since;
+  }
+
+  const rows = await sequelize.query(
+    `
+      SELECT
+        gs.session_id,
+        gs.session_code,
+        gs.ended_at,
+        u.school_id,
+        p.nickname,
+        p.score,
+        p.finished_at
+      FROM game_sessions gs
+      JOIN players p ON p.session_id = gs.session_id
+      JOIN users u ON u.user_id = p.user_id
+      WHERE gs.status = 'FINISHED'
+        AND gs.ended_at IS NOT NULL
+        ${sinceFilter}
+      ORDER BY gs.ended_at DESC, p.score DESC
+    `,
+    {
+      replacements,
+      type: sequelize.QueryTypes.SELECT
+    }
+  );
+
+  const games = new Map();
+
+  for (const row of rows) {
+    if (!games.has(row.session_id)) {
+      games.set(row.session_id, {
+        session_code: String(row.session_code),
+        ended_at: row.ended_at,
+        players: []
+      });
+    }
+
+    games.get(row.session_id).players.push({
+      school_id: String(row.school_id),
+      nickname: String(row.nickname),
+      score: Number(row.score),
+      completed: row.finished_at !== null
+    });
+  }
+
+  return Array.from(games.values());
 }
 
 module.exports = {
-  findFinishedGamePlayers,
+  findFinishedGames,
+  findFinishedAfter: findFinishedGames,
+  findAll: findFinishedGames
 };

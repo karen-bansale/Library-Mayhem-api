@@ -87,3 +87,8 @@ answers
 | npm run db:check | Counts the rows in every table |
 | npm run db:reset | Empties the database, rebuilds every table and reloads the seed data |
 | npm run check | Runs the same automatic check that GitHub runs after every push |
+
+Live API: https://library-mayhem-api.onrender.com/api/v1
+
+## Demo accounts
+- Password: LibraryPass123!

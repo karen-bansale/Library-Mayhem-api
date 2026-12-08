@@ -1,0 +1,49 @@
+warning: in the working copy of 'README-WEEKS12-18.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'db/seeders/20261124002948-demo-passwords.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/kit-notes/README-WEEK12.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/ci-check.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/errors/app-error.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/middlewares/current-user.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/models/user.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/repositories/user.repository.js', LF will be replaced by CRLF the next time Git touches it
+ .env.example                                       |   7 [32m+[m[31m-[m
+ .gitignore                                         |   4 [31m-[m
+ .postman/resources.yaml                            |   8 [32m+[m[31m-[m
+ .sequelizerc                                       |   5 [32m+[m[31m-[m
+ README-WEEKS12-18.md                               |   5 [31m-[m
+ README.md                                          |  15 [32m+[m[31m-[m
+ clone-test                                         |   1 [31m-[m
+ .../20261015140002-create-question-sets.js         |  15 [32m+[m
+ db/migrations/20261015140006-create-players.js     |  45 [32m+[m[31m--[m
+ db/seeders/20261016080401-demo-users.js            | 107 [32m+++[m[31m----[m
+ db/seeders/20261016080441-demo-finished-game.js    | 131 [31m---------[m
+ db/seeders/20261124002948-demo-passwords.js        |  16 [32m+[m[31m-[m
+ docs/kit-notes/README-WEEK12.md                    |   2 [32m+[m[31m-[m
+ package-lock.json                                  | 327 [32m++++++++++++[m[31m---------[m
+ package.json                                       |   4 [32m+[m[31m-[m
+ scripts/ci-check.js                                |  10 [32m+[m[31m-[m
+ src/app.js                                         |  54 [32m+++[m[31m-[m
+ src/config/database.js                             |  44 [32m+[m[31m--[m
+ src/controllers/auth.controller.js                 | 147 [32m+++++[m[31m----[m
+ src/controllers/results.controller.js              |  28 [32m+[m[31m-[m
+ src/errors/app-error.js                            |  18 [32m+[m[31m-[m
+ src/middlewares/auth.middleware.js                 |  72 [32m+++[m[31m--[m
+ src/middlewares/current-user.js                    |   5 [32m+[m[31m-[m
+ src/middlewares/error-handler.js                   |  39 [32m++[m[31m-[m
+ src/middlewares/require-user.js                    |  41 [32m++[m[31m-[m
+ src/middlewares/validate.js                        |  31 [32m+[m[31m-[m
+ src/models/index.js                                |  40 [32m++[m[31m-[m
+ src/models/user.js                                 |  26 [32m+[m[31m-[m
+ src/repositories/results.repository.js             |  90 [32m++++[m[31m--[m
+ src/repositories/user.repository.js                |  16 [32m+[m[31m-[m
+ src/routes/auth.routes.js                          |  35 [32m++[m[31m-[m
+ src/routes/game-info.routes.js                     |  22 [32m+[m[31m-[m
+ src/routes/health.routes.js                        |  28 [32m+[m[31m-[m
+ src/routes/index.js                                |   2 [32m+[m
+ src/routes/results.routes.js                       |  65 [32m+++[m[31m-[m
+ src/routes/user.routes.js                          | 107 [32m++[m[31m-----[m
+ src/server.js                                      |   1 [32m+[m
+ src/services/auth.service.js                       |   2 [32m+[m[31m-[m
+ src/services/results.service.js                    |  83 [32m+++[m[31m---[m
+ src/validators/auth.validator.js                   | 104 [32m++++[m[31m---[m
+ 40 files changed, 979 insertions(+), 823 deletions(-)

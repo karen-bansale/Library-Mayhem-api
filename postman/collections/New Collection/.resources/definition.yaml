@@ -1,0 +1,8 @@
+$kind: collection
+variables:
+  host: ""
+  hostToken: ""
+  adminToken: ""
+  playerToken: ""
+  playerId: ""
+  adminId: ""

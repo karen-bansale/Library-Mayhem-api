@@ -1,8 +1,12 @@
-const { Router } = require('express');
-const gameInfoController = require('../controllers/game-info.controller');
+'use strict';
 
-const router = Router();
+const express = require('express');
+const gameInfo = require('../config/game-info');
 
-router.get('/', gameInfoController.getGameInfo);
+const router = express.Router();
+
+router.get('/', (req, res) => {
+  res.status(200).json(gameInfo);
+});
 
 module.exports = router;

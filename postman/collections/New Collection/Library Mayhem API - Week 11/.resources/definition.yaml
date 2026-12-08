@@ -1,0 +1,9 @@
+$kind: collection
+variables:
+  baseUrl: ""
+  host: ""
+  otherhost: ""
+  player: ""
+  setId: ""
+  code: ""
+order: 2000

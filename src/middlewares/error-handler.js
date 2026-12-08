@@ -1,17 +1,30 @@
-// Last stop for any error thrown in a route. Four arguments = error handler.
-// The client gets clean JSON; the stack trace stays in the server log.
-function errorHandler(err, req, res, next) {
-  console.error(err);
+'use strict';
 
-  const status = err.status || 500;
-  const isServerFault = status >= 500;
+module.exports = (error, req, res, next) => {
+  console.error('SERVER ERROR:', error);
 
-  res.status(status).json({
+  if (error.name === 'SequelizeUniqueConstraintError') {
+    return res.status(409).json({
+      error: {
+        code: 'CONFLICT',
+        message: 'That value is already in use'
+      }
+    });
+  }
+
+  if (error.statusCode) {
+    return res.status(error.statusCode).json({
+      error: {
+        code: error.code || 'ERROR',
+        message: error.message
+      }
+    });
+  }
+
+  return res.status(500).json({
     error: {
-      code: isServerFault ? 'INTERNAL_ERROR' : err.code || 'BAD_REQUEST',
-      message: isServerFault ? 'Something went wrong on the server.' : err.message,
-    },
+      code: 'INTERNAL_ERROR',
+      message: 'Unexpected server error'
+    }
   });
-}
-
-module.exports = errorHandler;
+};
