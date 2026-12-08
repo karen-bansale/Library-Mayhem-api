@@ -1,5 +1,6 @@
 const { matchedData } = require('express-validator');
 const questionSetService = require('../services/question-set.service');
+const { envelope } = require('../utils/paginate');
 
 // What a client is allowed to see of a question set.
 function toJson(questionSet) {
@@ -13,8 +14,14 @@ function toJson(questionSet) {
 }
 
 async function list(req, res) {
-  const questionSets = await questionSetService.list(req.user);
-  res.status(200).json(questionSets.map(toJson));
+  const query = matchedData(req, { locations: ['query'] });
+  const page = query.page || 1;
+  const limit = query.limit || 10;
+  const result = await questionSetService.list(req.user, { ...query, page, limit });
+
+  return res.status(200).json(
+    envelope(result.rows.map(toJson), result.count, { page, limit })
+  );
 }
 
 async function get(req, res) {
