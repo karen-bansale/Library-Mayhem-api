@@ -54,7 +54,7 @@ async function join(code, nickname, user) {
   } catch (error) {
     const constraint = constraintOf(error);
 
-    if (constraint === 'unique_session_user_seat') {
+    if (constraint === 'uq_session_user_seat') {
       const seat = await playerRepository.findSeat(
         session.session_id,
         user.user_id
