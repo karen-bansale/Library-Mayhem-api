@@ -1,4 +1,4 @@
-// Shared rules for ?page and ?limit on every list endpoint.
+// Shared rules for ?page, ?limit, ?sort, ?order, and ?search on list endpoints.
 const { query } = require('express-validator');
 
 const pageRules = [
@@ -15,4 +15,8 @@ function sortRules(columns) {
   ];
 }
 
-module.exports = { pageRules, sortRules };
+const searchRules = [
+  query('search').optional().isString().withMessage('search must be text').trim().isLength({ max: 100 }).withMessage('search must be at most 100 characters'),
+];
+
+module.exports = { pageRules, sortRules, searchRules };
