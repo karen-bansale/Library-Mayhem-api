@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/users/{{targetUserId}}/role"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "role": "HOST"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('promote 200',()=>pm.response.to.have.status(200));
+    language: text/javascript
+order: 18000

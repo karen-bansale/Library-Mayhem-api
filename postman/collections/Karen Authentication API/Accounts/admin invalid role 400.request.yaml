@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/users/{{targetUserId}}/role"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "role": "OWNER"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('invalid role 400',()=>pm.response.to.have.status(400));
+    language: text/javascript
+order: 20000

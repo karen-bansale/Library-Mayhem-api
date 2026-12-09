@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{accountToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('me 200',()=>pm.response.to.have.status(200));
+      pm.test('own school ID',()=>pm.expect(pm.response.text()).to.include('2099-9901'));
+      pm.test('no password',()=>pm.expect(pm.response.text().toLowerCase()).to.not.include('password_hash'));
+    language: text/javascript
+order: 8000

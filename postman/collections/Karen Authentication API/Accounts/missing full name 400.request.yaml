@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "school_id": "2099-9905",
+     "email": "missing.name@cs313.test",
+     "password": "Check-Pass-2026"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('missing name 400',()=>pm.response.to.have.status(400));
+    language: text/javascript
+order: 24000

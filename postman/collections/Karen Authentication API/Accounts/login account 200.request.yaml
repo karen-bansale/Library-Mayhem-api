@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "school_id": "2099-9901",
+     "password": "Check-Pass-2026"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('login 200',()=>pm.response.to.have.status(200));
+      const b=pm.response.json(); pm.test('JWT',()=>pm.expect(b.token.split('.').length).to.eql(3)); pm.collectionVariables.set('accountToken',b.token);
+    language: text/javascript
+order: 7000

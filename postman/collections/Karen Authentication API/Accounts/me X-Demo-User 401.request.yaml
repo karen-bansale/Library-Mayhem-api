@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+headers:
+  X-Demo-User: 2099-0001
+scripts:
+  - type: afterResponse
+    code: pm.test('demo header 401',()=>pm.response.to.have.status(401));
+    language: text/javascript
+order: 11000

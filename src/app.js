@@ -2,6 +2,7 @@
 
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 const authRoutes = require('./routes/auth.routes');
 const userRoutes = require('./routes/user.routes');
@@ -32,6 +33,8 @@ app.use(cors({
     return callback(null, false);
   }
 }));
+
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/auth', authRoutes);

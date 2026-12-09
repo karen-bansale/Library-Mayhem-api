@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "school_id": "2099-9901",
+     "password": "Check-Pass-2026"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('player account login 200',()=>pm.response.to.have.status(200));
+    language: text/javascript
+order: 22000

@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "school_id": "2099-9901",
+     "full_name": "Check Account",
+     "email": "check.account@cs313.test",
+     "password": "Check-Pass-2026",
+     "role": "ADMIN"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('register 201',()=>pm.response.to.have.status(201));
+      const b=pm.response.json(); const u=b.user||b; if(u.user_id) pm.collectionVariables.set('targetUserId',u.user_id); pm.test('registered role is PLAYER',()=>pm.expect(u.role).to.eql('PLAYER'));
+    language: text/javascript
+order: 1000

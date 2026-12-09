@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/users"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{hostToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('host 403',()=>pm.response.to.have.status(403));
+    language: text/javascript
+order: 14000
