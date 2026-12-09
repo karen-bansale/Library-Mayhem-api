@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "school_id": "2099-9902",
+     "full_name": "Admin Request",
+     "email": "admin.request@cs313.test",
+     "password": "Check-Pass-2026",
+     "role": "ADMIN"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('role ignored 201',()=>pm.response.to.have.status(201));
+      const u=pm.response.json().user; pm.test('PLAYER',()=>pm.expect(u.role).to.eql('PLAYER'));
+    language: text/javascript
+order: 3000

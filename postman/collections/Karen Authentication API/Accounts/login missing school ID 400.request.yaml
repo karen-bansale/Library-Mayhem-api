@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "password": "Check-Pass-2026"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('missing school ID 400',()=>pm.response.to.have.status(400));
+    language: text/javascript
+order: 27000

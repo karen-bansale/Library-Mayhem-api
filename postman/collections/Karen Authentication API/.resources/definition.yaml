@@ -1,0 +1,13 @@
+$kind: collection
+description: ""
+variables:
+  baseUrl: http://localhost:3001/api/v1
+  hostToken: ""
+  playerToken: ""
+  adminToken: ""
+  accountToken: ""
+  targetUserId: ""
+  adminUserId: ""
+  wrongBody: ""
+  auth_secret_0hsh: ""
+  auth_secret_03le: ""

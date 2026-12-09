@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "school_id": "2099-9901",
+     "full_name": "Duplicate",
+     "email": "check.other@cs313.test",
+     "password": "Check-Pass-2026"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('duplicate 409',()=>pm.response.to.have.status(409));
+    language: text/javascript
+order: 2000

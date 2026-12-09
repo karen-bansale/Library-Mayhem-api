@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "school_id": "2099-9999",
+     "password": "Wrong-Pass-2026"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('unknown 401',()=>pm.response.to.have.status(401));
+      pm.test('same credentials body',()=>pm.expect(pm.response.text()).to.eql(pm.collectionVariables.get('wrongBody')));
+    language: text/javascript
+order: 6000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('admin me 200',()=>pm.response.to.have.status(200));
+      const u=pm.response.json().user; if(u.user_id) pm.collectionVariables.set('adminUserId',u.user_id);
+    language: text/javascript
+order: 15000

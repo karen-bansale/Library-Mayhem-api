@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+     "school_id": "2099-0001",
+     "password": "LibraryPass123!"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Host login 200',()=>pm.response.to.have.status(200));
+      const b=pm.response.json(); if(b.token) pm.collectionVariables.set('hostToken',b.token);
+    language: text/javascript
+order: 1000
