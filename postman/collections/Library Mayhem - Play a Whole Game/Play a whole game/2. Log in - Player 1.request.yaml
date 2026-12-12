@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "school_id": "2099-0002",
+      "password": "LibraryPass123!"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));
+      const r = pm.response.json(); const t = r.token || (r.data && r.data.token) || r.accessToken;
+      if (t) pm.collectionVariables.set('player1Token', t);
+    language: text/javascript
+order: 2000

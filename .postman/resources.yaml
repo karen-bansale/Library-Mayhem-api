@@ -1,7 +1,14 @@
 # Use this workspace to collaborate
 workspace:
-  id: ""
+  id: e722bd59-4dc9-4b2a-8dd2-f71daed25015
 
 localResources:
   specs:
     - ../src/docs/openapi.yaml
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Library Mayhem - Question bank: 4aaf7db8-8e08-4e62-9458-5382e49aefee
+    ../postman/collections/Library Mayhem - Play a Whole Game: 085ea5c3-82bb-4b38-b84e-dd4cf2d20494

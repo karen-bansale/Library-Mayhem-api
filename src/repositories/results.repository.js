@@ -24,7 +24,7 @@ async function findFinishedGames(since = null) {
       FROM game_sessions gs
       JOIN players p ON p.session_id = gs.session_id
       JOIN users u ON u.user_id = p.user_id
-      WHERE gs.status = 'FINISHED'
+      WHERE gs.status IN ('FINISHED', 'CLOSED')
         AND gs.ended_at IS NOT NULL
         ${sinceFilter}
       ORDER BY gs.ended_at DESC, p.score DESC

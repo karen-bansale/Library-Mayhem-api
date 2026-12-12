@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/question-sets/{{questionSetId}}/cover"
+method: PUT
+body:
+  type: formdata
+  content:
+    - type: file
+      key: cover
+      src: C:\Users\Administrator\OneDrive\Documents\karen\Library-Mayhem-api\postman\fixtures\not-a-picture.txt
+headers:
+  Authorization: Bearer {{hostToken}}
+scripts:
+  - type: afterResponse
+    code: pm.test('Wrong file type returns 400', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 9000

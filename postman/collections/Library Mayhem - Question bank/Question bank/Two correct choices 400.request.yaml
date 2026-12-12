@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/question-sets/{{questionSetId}}/questions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "question_text": "Invalid question with two correct answers",
+      "choices": [
+        {"choice_text": "First correct answer", "is_correct": true},
+        {"choice_text": "Second correct answer", "is_correct": true}
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{hostToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Two correct choices returns 400', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 6000

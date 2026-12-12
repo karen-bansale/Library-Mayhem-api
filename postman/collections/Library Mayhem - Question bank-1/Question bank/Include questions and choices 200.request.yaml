@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/question-sets/{{questionSetId}}?include=questions"
+method: GET
+queryParams:
+  include: questions
+auth:
+  type: bearer
+  credentials:
+    token: "{{hostToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Include returns 200', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test('Questions are included', () => pm.expect(Array.isArray(body.questions)).to.eql(true));
+      if (body.questions && body.questions[0]) pm.test('Choices are included', () => pm.expect(Array.isArray(body.questions[0].choices)).to.eql(true));
+    language: text/javascript
+order: 4000

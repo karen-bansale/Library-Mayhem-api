@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/results?since={{sinceTimestamp}}"
+method: GET
+headers:
+  x-hub-key: "{{hubKey}}"
+queryParams:
+  since: "{{sinceTimestamp}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 17000

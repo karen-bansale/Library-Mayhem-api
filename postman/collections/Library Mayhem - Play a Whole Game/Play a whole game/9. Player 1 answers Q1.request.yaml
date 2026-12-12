@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{joinCode}}/answers"
+method: POST
+headers:
+  Authorization: Bearer {{player1Token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "choice_id": {{choice1CorrectId}},
+      "elapsed_ms": 1500
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));
+    language: text/javascript
+order: 9000

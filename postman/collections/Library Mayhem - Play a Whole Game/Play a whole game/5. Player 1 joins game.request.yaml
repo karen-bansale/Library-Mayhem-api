@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{joinCode}}/players"
+method: POST
+headers:
+  Authorization: Bearer {{player1Token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nickname": "PlayerOne"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));
+    language: text/javascript
+order: 5000

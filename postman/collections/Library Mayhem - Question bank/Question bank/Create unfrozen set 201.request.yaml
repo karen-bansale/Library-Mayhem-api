@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/question-sets"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Question Bank Test Set",
+      "description": "Unfrozen set for Postman question bank tests"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{hostToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Create unfrozen set returns 201', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      if (body.id) pm.collectionVariables.set('questionSetId', body.id);
+    language: text/javascript
+order: 4500

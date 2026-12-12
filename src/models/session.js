@@ -9,6 +9,8 @@ module.exports = (sequelize, DataTypes) =>
       status: { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'LOBBY' },
       shift_timer_seconds: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 300 },
       chaos_meter: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
+      current_position: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
+      question_started_at: { type: DataTypes.DATE, allowNull: true },
       started_at: { type: DataTypes.DATE, allowNull: true },
       ended_at: { type: DataTypes.DATE, allowNull: true },
       created_at: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },

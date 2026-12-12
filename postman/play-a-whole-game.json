@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "Library Mayhem - Play a Whole Game",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001/api/v1" },
+    { "key": "hostToken", "value": "" },
+    { "key": "player1Token", "value": "" },
+    { "key": "player2Token", "value": "" },
+    { "key": "setId", "value": "1" },
+    { "key": "joinCode", "value": "" },
+    { "key": "choice1CorrectId", "value": "1" },
+    { "key": "choice1WrongId", "value": "2" },
+    { "key": "choice2CorrectId", "value": "3" },
+    { "key": "hubKey", "value": "" },
+    { "key": "sinceTimestamp", "value": "2020-01-01T00:00:00.000Z" }
+  ],
+  "item": [
+    {
+      "name": "Play a whole game",
+      "item": [
+        {
+          "name": "1. Log in - Host",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));", "const r = pm.response.json(); const t = r.token || (r.data && r.data.token) || r.accessToken;", "if (t) pm.collectionVariables.set('hostToken', t);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"school_id\": \"2099-0001\",\n  \"password\": \"LibraryPass123!\"\n}" }, "url": "{{baseUrl}}/auth/login" }
+        },
+        {
+          "name": "2. Log in - Player 1",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));", "const r = pm.response.json(); const t = r.token || (r.data && r.data.token) || r.accessToken;", "if (t) pm.collectionVariables.set('player1Token', t);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"school_id\": \"2099-0002\",\n  \"password\": \"LibraryPass123!\"\n}" }, "url": "{{baseUrl}}/auth/login" }
+        },
+        {
+          "name": "3. Log in - Player 2",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));", "const r = pm.response.json(); const t = r.token || (r.data && r.data.token) || r.accessToken;", "if (t) pm.collectionVariables.set('player2Token', t);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"school_id\": \"2099-0003\",\n  \"password\": \"LibraryPass123!\"\n}" }, "url": "{{baseUrl}}/auth/login" }
+        },
+        {
+          "name": "4. Create a game",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201', () => pm.response.to.have.status(201));", "const r = pm.response.json(); const d = r.data || r;", "const c = d.code || d.join_code;", "if (c) pm.collectionVariables.set('joinCode', String(c));"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"set_id\": {{setId}}\n}" }, "url": "{{baseUrl}}/sessions" }
+        },
+        {
+          "name": "5. Player 1 joins game",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{player1Token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nickname\": \"PlayerOne\"\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}/players" }
+        },
+        {
+          "name": "6. Player 2 joins game",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{player2Token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nickname\": \"PlayerTwo\"\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}/players" }
+        },
+        {
+          "name": "7. Start game",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"RUNNING\",\n  \"current_position\": 1\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}" }
+        },
+        {
+          "name": "8. Get question (Q1)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }], "url": "{{baseUrl}}/sessions/{{joinCode}}/question" }
+        },
+        {
+          "name": "9. Player 1 answers Q1",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{player1Token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"choice_id\": {{choice1CorrectId}},\n  \"elapsed_ms\": 1500\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}/answers" }
+        },
+        {
+          "name": "10. Player 2 answers Q1",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{player2Token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"choice_id\": {{choice1WrongId}},\n  \"elapsed_ms\": 2100\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}/answers" }
+        },
+        {
+          "name": "11. Answer twice (409)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('409', () => pm.response.to.have.status(409));"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{player1Token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"choice_id\": {{choice1CorrectId}},\n  \"elapsed_ms\": 1500\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}/answers" }
+        },
+        {
+          "name": "12. Next question",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"current_position\": 2\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}" }
+        },
+        {
+          "name": "13. Skip question",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"current_position\": 3\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}" }
+        },
+        {
+          "name": "14. Skip again (409)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('409', () => pm.response.to.have.status(409));"] } }],
+          "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"current_position\": 3\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}" }
+        },
+        {
+          "name": "15. Close game",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('sinceTimestamp', new Date(Date.now() - 60000).toISOString());"] } }],
+          "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"CLOSED\"\n}" }, "url": "{{baseUrl}}/sessions/{{joinCode}}" }
+        },
+        {
+          "name": "16. Leaderboard",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{hostToken}}" }], "url": "{{baseUrl}}/sessions/{{joinCode}}/leaderboard" }
+        },
+        {
+          "name": "17. Results since with Hub key",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "x-hub-key", "value": "{{hubKey}}" }], "url": "{{baseUrl}}/results?since={{sinceTimestamp}}" }
+        }
+      ]
+    }
+  ]
+}

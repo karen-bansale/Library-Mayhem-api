@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions"
+method: POST
+headers:
+  Authorization: Bearer {{hostToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "set_id": {{setId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201', () => pm.response.to.have.status(201));
+      const r = pm.response.json(); const d = r.data || r;
+      const c = d.code || d.join_code;
+      if (c) pm.collectionVariables.set('joinCode', String(c));
+    language: text/javascript
+order: 4000

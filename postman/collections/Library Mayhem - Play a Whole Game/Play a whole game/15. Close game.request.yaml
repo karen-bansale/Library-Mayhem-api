@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{joinCode}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{hostToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "status": "CLOSED"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200', () => pm.response.to.have.status(200));
+      pm.collectionVariables.set('sinceTimestamp', new Date(Date.now() - 60000).toISOString());
+    language: text/javascript
+order: 15000

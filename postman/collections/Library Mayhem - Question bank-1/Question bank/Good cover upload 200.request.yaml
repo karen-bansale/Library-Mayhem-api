@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/question-sets/{{questionSetId}}/cover"
+method: PUT
+body:
+  type: formdata
+  content:
+    - type: file
+      key: cover
+      src: C:\Users\Administrator\OneDrive\Documents\karen\Library-Mayhem-api\postman\fixtures\cover.png
+auth:
+  type: bearer
+  credentials:
+    token: "{{hostToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Valid cover upload returns 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 8000

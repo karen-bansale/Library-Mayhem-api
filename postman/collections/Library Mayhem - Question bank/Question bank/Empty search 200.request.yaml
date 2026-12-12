@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/question-sets?page=1&limit=5&search="
+method: GET
+queryParams:
+  page: "1"
+  limit: "5"
+  search: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{hostToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Empty search returns 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 2000
