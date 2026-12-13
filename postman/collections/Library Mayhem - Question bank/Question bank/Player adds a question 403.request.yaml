@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{baseUrl}}/question-sets/{{questionSetId}}/questions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "question_text": "Player should not add this question",
+      "choices": [
+        {"choice_text": "Allowed", "is_correct": true},
+        {"choice_text": "Not allowed", "is_correct": false}
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{playerToken}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.sendRequest({
+        url: pm.collectionVariables.get('baseUrl') + '/auth/login',
+        method: 'POST',
+        header: { 'Content-Type': 'application/json' },
+        body: {
+          mode: 'raw',
+          raw: JSON.stringify({ school_id: '2099-0002', password: 'LibraryPass123!' })
+        }
+      }, (error, response) => {
+        if (!error && response.code === 200) {
+          pm.collectionVariables.set('playerToken', response.json().token);
+        }
+      });
+    language: text/javascript
+  - type: afterResponse
+    code: "pm.test('Player cannot add a question: 403', () => pm.response.to.have.status(403));"
+    language: text/javascript
+order: 7000

@@ -4,6 +4,18 @@ function findById(id, options = {}) {
   return Question.findByPk(id, options);
 }
 
+function findBySetPosition(setId, position, options = {}) {
+  return Question.findOne({
+    where: { set_id: setId, position },
+    include: [{ model: Choice, as: 'choices' }],
+    ...options,
+  });
+}
+
+async function countBySet(setId, transaction) {
+  return Question.count({ where: { set_id: setId }, transaction });
+}
+
 function findAllBySet(setId, options = {}) {
   return Question.findAll({
     where: { set_id: setId },
@@ -41,4 +53,4 @@ async function renumber(setId, transaction) {
   }
 }
 
-module.exports = { findById, findAllBySet, nextPosition, create, update, remove, renumber };
+module.exports = { findById, findBySetPosition, countBySet, findAllBySet, nextPosition, create, update, remove, renumber };

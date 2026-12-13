@@ -1,0 +1,36 @@
+$kind: collection
+description: ""
+variables:
+  - key: baseUrl
+    value: http://localhost:3001/api/v1
+    disabled: false
+  - key: hostToken
+    secret: true
+    disabled: false
+  - key: player1Token
+    secret: true
+    disabled: false
+  - key: player2Token
+    secret: true
+    disabled: false
+  - key: setId
+    value: "1"
+    disabled: false
+  - key: joinCode
+    value: ""
+    disabled: false
+  - key: choice1CorrectId
+    value: "1"
+    disabled: false
+  - key: choice1WrongId
+    value: "2"
+    disabled: false
+  - key: choice2CorrectId
+    value: "3"
+    disabled: false
+  - key: hubKey
+    value: ""
+    disabled: false
+  - key: sinceTimestamp
+    value: 2020-01-01T00:00:00.000Z
+    disabled: false

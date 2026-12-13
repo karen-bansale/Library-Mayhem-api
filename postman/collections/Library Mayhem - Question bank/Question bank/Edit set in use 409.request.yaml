@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/question-sets/{{questionSetId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Attempt to edit frozen set"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{hostToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Editing an in-use set returns 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 12000

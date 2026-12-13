@@ -72,4 +72,18 @@ if (db.Question && db.Choice) {
   db.Choice.belongsTo(db.Question, { foreignKey: 'question_id', as: 'question' });
 }
 
+if (db.Player && db.Answer) {
+  db.Player.hasMany(db.Answer, { foreignKey: 'player_id', as: 'answers' });
+  db.Answer.belongsTo(db.Player, { foreignKey: 'player_id', as: 'player' });
+}
+
+if (db.Question && db.Answer) {
+  db.Question.hasMany(db.Answer, { foreignKey: 'question_id', as: 'answers' });
+  db.Answer.belongsTo(db.Question, { foreignKey: 'question_id', as: 'question' });
+}
+
+if (db.Choice && db.Answer) {
+  db.Answer.belongsTo(db.Choice, { foreignKey: 'submitted_choice_id', as: 'submittedChoice' });
+}
+
 module.exports = db;

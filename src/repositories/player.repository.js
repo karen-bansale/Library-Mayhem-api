@@ -20,4 +20,21 @@ function listBySession(sessionId) {
   });
 }
 
-module.exports = { findSeat, countBySession, create, listBySession };
+function leaderboard(sessionId, limit) {
+  return Player.findAll({
+    attributes: ['player_id', 'nickname', 'score', 'finished_at'],
+    where: { session_id: sessionId },
+    order: [['score', 'DESC'], ['player_id', 'ASC']],
+    limit,
+  });
+}
+
+function incrementScore(player, points, transaction) {
+  return player.increment('score', { by: points, transaction });
+}
+
+async function setFinished(player, finishedAt, transaction) {
+  return player.update({ finished_at: finishedAt }, { transaction });
+}
+
+module.exports = { findSeat, countBySession, create, listBySession, leaderboard, incrementScore, setFinished };

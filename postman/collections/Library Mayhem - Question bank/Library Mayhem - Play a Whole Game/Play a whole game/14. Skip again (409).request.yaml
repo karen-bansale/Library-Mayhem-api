@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{joinCode}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{hostToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "current_position": 3
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('409', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 14000

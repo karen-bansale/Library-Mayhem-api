@@ -15,8 +15,9 @@ module.exports = function requireUser(requiredRole) {
 
     if (requiredRole) {
       const role = String(user.role || '').toUpperCase();
+      const allowed = Array.isArray(requiredRole) ? requiredRole : [requiredRole];
 
-      if (role !== String(requiredRole).toUpperCase()) {
+      if (!allowed.some((entry) => role === String(entry).toUpperCase())) {
         return res.status(403).json({
           error: {
             code: 'FORBIDDEN',

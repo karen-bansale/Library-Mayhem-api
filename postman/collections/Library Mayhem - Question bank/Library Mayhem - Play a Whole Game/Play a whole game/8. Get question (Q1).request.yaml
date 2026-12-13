@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{joinCode}}/question"
+method: GET
+headers:
+  Authorization: Bearer {{hostToken}}
+body:
+  type: json
+  content: '{ "position": 1 }'
+scripts:
+  - type: afterResponse
+    code: pm.test('200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 8000
