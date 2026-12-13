@@ -1,9 +1,0 @@
-$kind: collection
-name: Library Mayhem - Question bank
-description: ""
-variables:
-  baseUrl: http://localhost:3001/api/v1
-  hostToken: ""
-  playerToken: ""
-  questionSetId: "1"
-  createdQuestionId: ""

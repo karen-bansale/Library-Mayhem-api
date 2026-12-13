@@ -141,7 +141,7 @@ async function submitAnswer(code, choiceId, elapsedMs, user) {
 
     await playerRepository.incrementScore(player, points, transaction);
 
-    const questionCount = await questionRepository.countBySet(session.set_id, transaction);
+   const questionCount = await questionRepository.countBySet(session.set_id, transaction);
     if (Number(session.current_position) >= questionCount) {
       await playerRepository.setFinished(player, new Date(), transaction);
     }
