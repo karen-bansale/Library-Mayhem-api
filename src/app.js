@@ -1,5 +1,7 @@
 'use strict';
 
+const helmet = require('helmet');
+const env = require('./config/env');
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -16,23 +18,16 @@ const currentUser = require('./middlewares/current-user');
 
 const app = express();
 
+app.set('trust proxy', 1);
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(
+  cors({
+    origin: (origin, done) => done(null, !origin || env.corsOrigins.includes(origin)),
+  })
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-const allowedOrigins = String(process.env.CORS_ORIGINS || '')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
-
-app.use(cors({
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-
-    return callback(null, false);
-  }
-}));
 
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
