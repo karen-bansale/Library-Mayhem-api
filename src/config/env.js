@@ -24,8 +24,6 @@ const corsOrigins = String(process.env.CORS_ORIGINS || '')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-const databaseName = process.env.DB_NAME || 'Library_Mayhem';
-
 module.exports = {
   nodeEnv,
   port: Number(process.env.PORT) || 3001,
@@ -42,7 +40,7 @@ module.exports = {
     ssl: process.env.DB_SSL === 'true',
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),
-    name: nodeEnv === 'test' ? `${databaseName}_test` : databaseName,
+    name: process.env.DB_NAME,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD
   }

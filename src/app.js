@@ -11,7 +11,6 @@ const userRoutes = require('./routes/user.routes');
 const gameInfoRoutes = require('./routes/game-info.routes');
 const resultsRoutes = require('./routes/results.routes');
 const healthRoutes = require('./routes/health.routes');
-const apiRoutes = require('./routes');
 const errorHandler = require('./middlewares/error-handler');
 const questionSetRoutes = require('./routes/question-set.routes');
 const sessionRoutes = require('./routes/session.routes');
@@ -32,15 +31,19 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
-app.use('/api/v1', apiRoutes);
+app.use('/api/v1/auth', authRoutes);
 app.use('/auth', authRoutes);
 
+app.use('/api/v1/users', userRoutes);
 app.use('/users', userRoutes);
 
+app.use('/api/v1/game-info', gameInfoRoutes);
 app.use('/game-info', gameInfoRoutes);
 
+app.use('/api/v1/results', resultsRoutes);
 app.use('/results', resultsRoutes);
 
+app.use('/api/v1/health', healthRoutes);
 app.use('/health', healthRoutes);
 
 app.use('/api/v1/question-set', questionSetRoutes);
