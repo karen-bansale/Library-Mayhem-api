@@ -1,5 +1,7 @@
 'use strict';
 
+const helmet = require('helmet');
+const env = require('./config/env');
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -9,6 +11,7 @@ const userRoutes = require('./routes/user.routes');
 const gameInfoRoutes = require('./routes/game-info.routes');
 const resultsRoutes = require('./routes/results.routes');
 const healthRoutes = require('./routes/health.routes');
+const apiRoutes = require('./routes');
 const errorHandler = require('./middlewares/error-handler');
 const questionSetRoutes = require('./routes/question-set.routes');
 const sessionRoutes = require('./routes/session.routes');
@@ -16,39 +19,28 @@ const currentUser = require('./middlewares/current-user');
 
 const app = express();
 
+app.set('trust proxy', 1);
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(
+  cors({
+    origin: (origin, done) => done(null, !origin || env.corsOrigins.includes(origin)),
+  })
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-const allowedOrigins = String(process.env.CORS_ORIGINS || '')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
-
-app.use(cors({
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-
-    return callback(null, false);
-  }
-}));
-
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
-app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1', apiRoutes);
 app.use('/auth', authRoutes);
 
-app.use('/api/v1/users', userRoutes);
 app.use('/users', userRoutes);
 
-app.use('/api/v1/game-info', gameInfoRoutes);
 app.use('/game-info', gameInfoRoutes);
 
-app.use('/api/v1/results', resultsRoutes);
 app.use('/results', resultsRoutes);
 
-app.use('/api/v1/health', healthRoutes);
 app.use('/health', healthRoutes);
 
 app.use('/api/v1/question-set', questionSetRoutes);
