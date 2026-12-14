@@ -1,5 +1,6 @@
 # dependencies - anyone can rebuild these with "npm install"
 node_modules/
+coverage/
 
 # secrets - never commit real passwords
 .env

@@ -18,6 +18,7 @@ function pointsFor(question, isCorrect, elapsedMs) {
   if (!isCorrect) return 0;
   const limitMs = Math.max(1, Number(question.time_limit_seconds || 15) * 1000);
   const elapsed = Math.max(0, Number(elapsedMs) || 0);
+  if (elapsed > limitMs) return 0;
   const remainingRatio = Math.max(0, 1 - Math.min(elapsed, limitMs) / limitMs);
   return 100 + Math.round(900 * remainingRatio);
 }

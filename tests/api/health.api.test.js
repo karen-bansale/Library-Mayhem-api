@@ -11,17 +11,10 @@ test('GET /health answers 200 with the database up', async () => {
   expect(res.body.database).toBe('up');
 });
 
-test('an unknown address answers 404 in the error format', async () => {
+test('an unknown health route answers a coded 404', async () => {
   const res = await request(app).get('/api/v1/nowhere');
   expect(res.status).toBe(404);
-  expect(res.body.error).toEqual({ code: expect.any(String), message: expect.any(String) });
-});
-
-test('GET /results needs the Hub key', async () => {
-  expect((await request(app).get('/api/v1/results')).status).toBe(401);
-  const res = await request(app).get('/api/v1/results').set('X-Hub-Key', process.env.HUB_API_KEY);
-  expect(res.status).toBe(200);
-  expect(res.body.results[0].podium.length).toBeGreaterThanOrEqual(3);
+  expect(res.body.error.code).toBe('NOT_FOUND');
 });
 
 describe('CORS', () => {

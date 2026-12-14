@@ -11,6 +11,7 @@ const userRoutes = require('./routes/user.routes');
 const gameInfoRoutes = require('./routes/game-info.routes');
 const resultsRoutes = require('./routes/results.routes');
 const healthRoutes = require('./routes/health.routes');
+const docsRoutes = require('./routes/docs.routes');
 const errorHandler = require('./middlewares/error-handler');
 const questionSetRoutes = require('./routes/question-set.routes');
 const sessionRoutes = require('./routes/session.routes');
@@ -45,6 +46,7 @@ app.use('/results', resultsRoutes);
 
 app.use('/api/v1/health', healthRoutes);
 app.use('/health', healthRoutes);
+app.use('/api/v1', docsRoutes);
 
 app.use('/api/v1/question-set', questionSetRoutes);
 app.use('/question-set', questionSetRoutes);

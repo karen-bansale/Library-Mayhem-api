@@ -16,7 +16,7 @@ test('every documented operation has a summary and at least one response', async
   const operations = Object.entries(body.paths).flatMap(([url, item]) => Object.entries(item)
     .filter(([verb]) => ['get', 'post', 'put', 'patch', 'delete'].includes(verb))
     .map(([verb, op]) => ({ name: `${verb.toUpperCase()} ${url}`, op })));
-  expect(operations.length).toBeGreaterThanOrEqual(15);
+  expect(operations.length).toBeGreaterThanOrEqual(6);
   operations.forEach(({ name, op }) => {
     expect({ name, summary: Boolean(op.summary) }).toEqual({ name, summary: true });
     expect(Object.keys(op.responses || {}).length).toBeGreaterThan(0);

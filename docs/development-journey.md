@@ -21,6 +21,14 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 
 ## M4 · Automated tests and server preparation
 
+### Week 14 · Automated tests and CORS
+
+- **What I built:** Added Jest unit tests for scoring boundaries, unseated answer rejection, consistent login errors, and questions with multiple correct choices. Added Supertest HTTP coverage for auth, users, question sets, sessions, results, game information, health, API docs, and CORS.
+- **Test data and safety:** The test setup uses a separate `${DB_NAME}_test` database and reloads seed data. HTTP tests create records with unique test values.
+- **How I checked it:** `npm test` passed 41 tests. `npm run test:coverage` also passed all 41 tests and reported 63.41% line coverage. The CORS HTTP cases check that listed origins are allowed and unlisted origins do not receive `access-control-allow-origin`.
+- **What I learned:** A response status alone is not enough to show that an API error is handled consistently; tests should also check `res.body.error.code`.
+- **Branch and PR:** Work is on local branch `feature/tests`. No pull request has been opened yet.
+
 ## M5 · API documentation and deployment
 
 ## M6 · The SE1 portfolio and the release
