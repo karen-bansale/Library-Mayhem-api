@@ -16,10 +16,19 @@ test('every documented operation has a summary and at least one response', async
   const operations = Object.entries(body.paths).flatMap(([url, item]) => Object.entries(item)
     .filter(([verb]) => ['get', 'post', 'put', 'patch', 'delete'].includes(verb))
     .map(([verb, op]) => ({ name: `${verb.toUpperCase()} ${url}`, op })));
-  expect(operations.length).toBeGreaterThanOrEqual(6);
+  expect(operations.length).toBeGreaterThanOrEqual(15);
   operations.forEach(({ name, op }) => {
     expect({ name, summary: Boolean(op.summary) }).toEqual({ name, summary: true });
+    expect(op.tags?.length).toBeGreaterThan(0);
+    expect(op.security).toBeDefined();
     expect(Object.keys(op.responses || {}).length).toBeGreaterThan(0);
+    if (op.requestBody) {
+      const hasExample = Object.values(op.requestBody.content || {}).some(({ example, examples, schema }) =>
+        example !== undefined || examples !== undefined || schema?.example !== undefined ||
+        Object.values(schema?.properties || {}).some((property) => property.example !== undefined)
+      );
+      expect({ name, hasExample }).toEqual({ name, hasExample: true });
+    }
   });
 });
 
