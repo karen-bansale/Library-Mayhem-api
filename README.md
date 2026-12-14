@@ -88,17 +88,6 @@ answers
 | npm run db:reset | Empties the database, rebuilds every table and reloads the seed data |
 | npm run check | Runs the same automatic check that GitHub runs after every push |
 
-## How to run the tests
-
-Start PostgreSQL and make sure the database settings in `.env` are correct. Jest uses a separate database named `${DB_NAME}_test`; its global setup rebuilds that database and reloads the seed data before running tests. Do not use production data in this test database.
-
-```sh
-npm test
-npm run test:coverage
-```
-
-`npm test` runs the unit and HTTP tests in one process. `npm run test:coverage` runs the same tests and prints the coverage report for `src/**/*.js`, excluding `src/server.js`. The latest run passed 41 tests, with 63.41% line coverage.
-
 Live API: https://library-mayhem-api.onrender.com/api/v1
 
 ## Demo accounts
