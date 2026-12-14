@@ -55,12 +55,15 @@ module.exports = {
       ['What is the main purpose of a library?', ['Access to information', 'Vehicle storage', 'Food production', 'Manufacturing'], 0]
     ];
 
-    for (const [questionText, choices, correctIndex] of questions) {
+    for (let index = 0; index < questions.length; index += 1) {
+      const [questionText, choices, correctIndex] = questions[index];
+      const position = index + 1;
+
       await db.query(`
         INSERT INTO questions
-          (set_id, question_text, time_limit_seconds, correct_choice_id, created_at)
+          (set_id, question_text, time_limit_seconds, position, correct_choice_id, created_at)
         SELECT
-          :setId, :questionText, 15, NULL, CURRENT_TIMESTAMP
+          :setId, :questionText, 15, :position, NULL, CURRENT_TIMESTAMP
         WHERE NOT EXISTS (
           SELECT 1
           FROM questions
@@ -68,7 +71,7 @@ module.exports = {
             AND question_text = :questionText
         )
       `, {
-        replacements: { setId, questionText }
+        replacements: { setId, questionText, position }
       });
 
       const [questionRows] = await db.query(
@@ -83,6 +86,11 @@ module.exports = {
       );
 
       const questionId = questionRows[0].question_id;
+
+      await db.query(
+        'UPDATE questions SET position = :position WHERE question_id = :questionId',
+        { replacements: { position, questionId } }
+      );
 
       let correctChoiceId = null;
 

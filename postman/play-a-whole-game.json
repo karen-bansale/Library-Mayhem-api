@@ -4822,7 +4822,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets/{{setId}}"
+        "url": "{{baseUrl}}/question-sets/{{setId}}"
       },
       "event": [
         {
@@ -4901,7 +4901,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions"
+        "url": "{{baseUrl}}/sessions"
       },
       "event": [
         {
@@ -5308,7 +5308,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets/{{setId}}"
+        "url": "{{baseUrl}}/question-sets/{{setId}}"
       },
       "event": [
         {
@@ -5387,7 +5387,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions"
+        "url": "{{baseUrl}}/sessions"
       },
       "event": [
         {
@@ -5711,7 +5711,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets/{{setId}}"
+        "url": "{{baseUrl}}/question-sets/{{setId}}"
       },
       "event": [
         {
@@ -5790,7 +5790,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/{{code}}"
+        "url": "{{baseUrl}}/sessions/{{code}}"
       },
       "event": [
         {
@@ -6031,7 +6031,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets/{{setId}}"
+        "url": "{{baseUrl}}/question-sets/{{setId}}"
       },
       "event": [
         {
@@ -6110,7 +6110,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/123"
+        "url": "{{baseUrl}}/sessions/123"
       },
       "event": [
         {
@@ -6438,7 +6438,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets/abc"
+        "url": "{{baseUrl}}/question-sets/abc"
       },
       "event": [
         {
@@ -6517,7 +6517,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/999999"
+        "url": "{{baseUrl}}/sessions/999999"
       },
       "event": [
         {
@@ -6762,7 +6762,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets/999"
+        "url": "{{baseUrl}}/question-sets/999"
       },
       "event": [
         {
@@ -6841,7 +6841,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/{{code}}/players"
+        "url": "{{baseUrl}}/sessions/{{code}}/players"
       },
       "event": [
         {
@@ -7086,7 +7086,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets/{{setId}}"
+        "url": "{{baseUrl}}/question-sets/{{setId}}"
       },
       "event": [
         {
@@ -7165,7 +7165,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/{{code}}/players"
+        "url": "{{baseUrl}}/sessions/{{code}}/players"
       },
       "event": [
         {
@@ -7402,7 +7402,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets"
+        "url": "{{baseUrl}}/question-sets"
       },
       "event": [
         {
@@ -7481,7 +7481,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/{{code}}/players"
+        "url": "{{baseUrl}}/sessions/{{code}}/players"
       },
       "event": [
         {
@@ -7722,7 +7722,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets"
+        "url": "{{baseUrl}}/question-sets"
       },
       "event": [
         {
@@ -7801,7 +7801,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/{{code}}/players"
+        "url": "{{baseUrl}}/sessions/{{code}}/players"
       },
       "event": [
         {
@@ -8042,7 +8042,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets"
+        "url": "{{baseUrl}}/question-sets"
       },
       "event": [
         {
@@ -8121,7 +8121,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/{{code}}"
+        "url": "{{baseUrl}}/sessions/{{code}}"
       },
       "event": [
         {
@@ -8362,7 +8362,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets"
+        "url": "{{baseUrl}}/question-sets"
       },
       "event": [
         {
@@ -8441,7 +8441,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/{{code}}/players"
+        "url": "{{baseUrl}}/sessions/{{code}}/players"
       },
       "event": [
         {
@@ -8682,7 +8682,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets"
+        "url": "{{baseUrl}}/question-sets"
       },
       "event": [
         {
@@ -8761,7 +8761,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/sessions/{{code}}"
+        "url": "{{baseUrl}}/sessions/{{code}}"
       },
       "event": [
         {
@@ -8919,7 +8919,7 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:3001/api/v1/question-sets"
+        "url": "{{baseUrl}}/question-sets"
       },
       "event": [
         {
