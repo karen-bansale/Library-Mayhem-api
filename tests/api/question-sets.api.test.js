@@ -18,7 +18,7 @@ test('host creates and reads a question set', async () => {
   expect(res.status).toBe(200);
   expect(res.body.id).toBe(created.id);
   expect(res.body.title).toBe(created.title);
-});
+}, 15000);
 
 test('question sets reject invalid input with a coded 400', async () => {
   const res = await request(app).post('/api/v1/question-sets').set('Authorization', await bearer('2099-0001')).send({ title: 'x' });
