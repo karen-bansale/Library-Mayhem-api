@@ -5,6 +5,7 @@ const authRoutes = require('./auth.routes');
 const router = Router();
 
 // Hub Contract endpoints
+router.use(require('./docs.routes'));
 router.use('/health', require('./health.routes'));
 router.use('/game-info', require('./game-info.routes'));
 router.use('/results', require('./results.routes'));
